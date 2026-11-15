@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { getProfile, isExternal, withBase } from "../lib";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const profile = await getProfile();
+const { title = `${profile.name} — ${profile.role}`, description = profile.tagline } = Astro.props;
+const home = withBase("/");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script
+      is:inline
+      async
+      data-goatcounter="https://22shubh22.goatcounter.com/count"
+      src="//gc.zgo.at/count.js"
+    ></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href={home} class="brand">{profile.name}</a>
+        <nav>
+          <a href={`${home}#work`}>Work</a>
+          <a href={`${home}#experience`}>Experience</a>
+          <a href={`${home}#about`}>About</a>
+          <a href={`${home}#contact`}>Contact</a>
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <footer class="container footer">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span>
+        {profile.links.map((l) => (
+          <a href={l.url} {...(isExternal(l.url) && { target: "_blank", rel: "noopener" })}>{l.label}</a>
+        ))}
+      </span>
+    </footer>
+
+    <script>
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("in");
+              io.unobserve(en.target);
+            }
+          }),
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

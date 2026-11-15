@@ -1,0 +1,25 @@
+---
+import { render } from "astro:content";
+import { getExperience } from "../lib";
+
+const jobs = await getExperience();
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const rendered = await Promise.all(jobs.map((j) => render(j)));
+---
+
+<ol class="timeline">
+  {jobs.map((job, i) => {
+    const { Content } = rendered[i];
+    return (
+      <li class="reveal">
+        <div class="period mono">
+          {fmt(job.data.start)} — {job.data.end ? fmt(job.data.end) : "Present"}
+        </div>
+        <div>
+          <h3>{job.data.title} <span>· {job.data.company}</span></h3>
+          <div class="timeline-body"><Content /></div>
+        </div>
+      </li>
+    );
+  })}
+</ol>

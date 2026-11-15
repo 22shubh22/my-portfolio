@@ -1,0 +1,20 @@
+# Your personal details. Shown in the hero, About, Contact and footer.
+me:
+  name: Shubham Goyal
+  role: Senior Backend Engineer
+  tagline: I build backend systems and the products on top of them — APIs, data pipelines, AI features and the occasional app.
+  location: India
+  email: 22shubh22@gmail.com
+  resumeUrl: "" # add public/resume.pdf, then set this to /resume.pdf. Empty hides the button.
+  links:
+    - label: GitHub
+      url: https://github.com/22shubh22
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/22shubh22/
+  about:
+    - I'm a backend engineer with 7+ years of experience building scalable microservice architectures in Python, mostly with FastAPI and Django, on PostgreSQL, MongoDB and AWS.
+    - I enjoy system design and API work (REST and GraphQL), and I've led teams of up to 10 engineers from concept to deployment.
+    - Lately I work across the stack (React, TypeScript, Express) and build AI features with OpenAI and Claude, from embedding search to LLM-powered internal tools.
+    - Outside work I ship small products end to end, like a Slack app for attendance and an offline Hindi bhajan app for Android.
+    - I started out in open source as a Google Summer of Code 2019 student with LibreOffice, and studied Computer Science at Shri Mata Vaishno Devi University (2016–2020).
+  skills: [Python, TypeScript, JavaScript, SQL, FastAPI, Django, Node.js, Express, React, Flutter, PostgreSQL, MongoDB, Redis, Meilisearch, Drizzle, AWS, AWS Lambda, Docker, Celery, RabbitMQ, GraphQL, WebSockets, Playwright, OpenAI API, Claude API, Slack API]

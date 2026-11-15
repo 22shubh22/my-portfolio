@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import { withBase, type Project } from "../lib";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const p = project.data;
+---
+
+<article class:list={["card", "reveal", { featured: p.featured }]} data-tags={JSON.stringify(p.tags)}>
+  <a class="card-link" href={withBase(`/work/${project.id}/`)} aria-label={`${p.title} case study`}></a>
+  {p.cover && <Image src={p.cover} alt={`${p.title} screenshot`} width={800} />}
+  <div class="card-body">
+    <div class="card-top">
+      <h3>{p.title}</h3>
+      <span class="year mono">{p.year}</span>
+    </div>
+    <p>{p.summary}</p>
+    {p.highlights.length > 0 && (
+      <ul class="highlights">{p.highlights.map((h) => <li>{h}</li>)}</ul>
+    )}
+    {p.stack.length > 0 && <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>}
+    <span class="card-more">Read case study →</span>
+  </div>
+</article>

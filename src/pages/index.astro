@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectFilters from "../components/ProjectFilters.astro";
+import Timeline from "../components/Timeline.astro";
+import { getProfile, getProjects, isExternal } from "../lib";
+
+const profile = await getProfile();
+const projects = await getProjects();
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))];
+const ext = (url: string) => (isExternal(url) ? { target: "_blank", rel: "noopener" } : {});
+---
+
+<Base>
+  <section class="hero container">
+    <p class="eyebrow mono">{profile.role}{profile.location && ` · ${profile.location}`}</p>
+    <h1>{profile.name}</h1>
+    <p class="lead">{profile.tagline}</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#work">View my work</a>
+      {profile.resumeUrl && <a class="btn" href={profile.resumeUrl} {...ext(profile.resumeUrl)}>Résumé</a>}
+      {profile.links.map((l) => <a class="btn" href={l.url} {...ext(l.url)}>{l.label} ↗</a>)}
+    </div>
+  </section>
+
+  <section id="work" class="container section">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      {tags.length > 1 && <ProjectFilters tags={tags} />}
+    </div>
+    <div class="grid" id="projects">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section id="experience" class="container section">
+    <div class="section-head"><h2>Experience</h2></div>
+    <Timeline />
+  </section>
+
+  <section id="about" class="container section about">
+    <div class="section-head"><h2>About</h2></div>
+    <div class="about-body">
+      <div>{profile.about.map((p) => <p>{p}</p>)}</div>
+      <ul class="skills">{profile.skills.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="contact" class="container section contact">
+    <h2>Let's work together</h2>
+    <p class="lead">Have a project or role in mind? My inbox is open.</p>
+    <a class="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+  </section>
+</Base>

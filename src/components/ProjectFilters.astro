@@ -1,0 +1,26 @@
+---
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+
+<div class="filters" id="filters" role="tablist">
+  {["All", ...tags].map((t, i) => (
+    <button role="tab" aria-selected={i === 0 ? "true" : "false"} data-tag={t}>{t}</button>
+  ))}
+</div>
+
+<script>
+  const filters = document.getElementById("filters");
+  filters?.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest("button");
+    if (!btn) return;
+    const tag = btn.dataset.tag!;
+    filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+    document.querySelectorAll<HTMLElement>("#projects .card").forEach((card) => {
+      const tags: string[] = JSON.parse(card.dataset.tags || "[]");
+      card.hidden = tag !== "All" && !tags.includes(tag);
+    });
+  });
+</script>

@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getProjects, isExternal, withBase, type Project } from "../../lib";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  prev?: Project;
+  next?: Project;
+}
+const { project, prev, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={`${p.title} — Case study`} description={p.summary}>
+  <article class="container case">
+    <a class="back" href={withBase("/#work")}>← All work</a>
+    <header class="case-head">
+      <p class="eyebrow mono">{p.year}{p.tags.length > 0 && ` · ${p.tags.join(" · ")}`}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+      {p.stack.length > 0 && <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>}
+      {p.links.length > 0 && (
+        <div class="hero-actions">
+          {p.links.map((l) => (
+            <a class="btn" href={l.url} {...(isExternal(l.url) && { target: "_blank", rel: "noopener" })}>
+              {l.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {p.cover && <Image class="case-cover" src={p.cover} alt={`${p.title} screenshot`} width={1200} />}
+
+    {p.highlights.length > 0 && (
+      <aside class="case-highlights">
+        <h2>Highlights</h2>
+        <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
+      </aside>
+    )}
+
+    <div class="prose"><Content /></div>
+
+    <nav class="case-nav">
+      {prev ? <a href={withBase(`/work/${prev.id}/`)}>← {prev.data.title}</a> : <span />}
+      {next ? <a href={withBase(`/work/${next.id}/`)}>{next.data.title} →</a> : <span />}
+    </nav>
+  </article>
+</Base>
