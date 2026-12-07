@@ -17,4 +17,16 @@ me:
     - Lately I work across the stack (React, TypeScript, Express) and build AI features with OpenAI and Claude, from embedding search to LLM-powered internal tools.
     - Outside work I ship small products end to end, like a Slack app for attendance and an offline Hindi bhajan app for Android.
     - I started out in open source as a Google Summer of Code 2019 student with LibreOffice, and studied Computer Science at Shri Mata Vaishno Devi University (2016–2020).
+  # Business details. Meta compares these with your Udyam certificate, so copy them
+  # character for character from the certificate. Empty fields are hidden on the site.
+  # See docs/udyam-handoff.md.
+  business:
+    name: Shri Shyam Software Solutions
+    type: Sole proprietorship
+    proprietor: Shubham Goyal
+    udyam: "" # e.g. UDYAM-XX-00-0000000, from the certificate
+    address: "" # full address exactly as on the certificate, including PIN code
+    phone: "" # e.g. +91 98xxxxxxxx
+    email: 22shubh22@gmail.com
+    metaVerification: "" # code from Meta → Brand Safety → Domains → "Meta-tag verification"
   skills: [Python, TypeScript, JavaScript, SQL, FastAPI, Django, Node.js, Express, React, Flutter, PostgreSQL, MongoDB, Redis, Meilisearch, Drizzle, AWS, AWS Lambda, Docker, Celery, RabbitMQ, GraphQL, WebSockets, Playwright, OpenAI API, Claude API, Slack API]

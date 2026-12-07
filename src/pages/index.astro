@@ -7,7 +7,8 @@ import { getProfile, getProjects, isExternal } from "../lib";
 
 const profile = await getProfile();
 const projects = await getProjects();
-const tags = [...new Set(projects.flatMap((p) => p.data.tags))];
+const biz = profile.business;
+const tags =[...new Set(projects.flatMap((p) => p.data.tags))];
 const ext = (url: string) => (isExternal(url) ? { target: "_blank", rel: "noopener" } : {});
 ---
 
@@ -50,5 +51,15 @@ const ext = (url: string) => (isExternal(url) ? { target: "_blank", rel: "noopen
     <h2>Let's work together</h2>
     <p class="lead">Have a project or role in mind? My inbox is open.</p>
     <a class="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+    {biz && (
+      <address class="business">
+        <strong>{biz.name}</strong>
+        {biz.type && <span>{biz.type}{biz.proprietor && ` · Proprietor: ${biz.proprietor}`}</span>}
+        {biz.udyam && <span>Udyam Registration No. {biz.udyam}</span>}
+        {biz.address && <span>{biz.address}</span>}
+        {biz.phone && <span>Phone: <a href={`tel:${biz.phone.replace(/\s/g, "")}`}>{biz.phone}</a></span>}
+        {biz.email && <span>Email: <a href={`mailto:${biz.email}`}>{biz.email}</a></span>}
+      </address>
+    )}
   </section>
 </Base>

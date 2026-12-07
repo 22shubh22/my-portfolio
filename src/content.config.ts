@@ -43,6 +43,19 @@ const profile = defineCollection({
     links: z.array(link).default([]),
     about: z.array(z.string()).default([]),
     skills: z.array(z.string()).default([]),
+    // Business details for Meta Business verification. Must match the Udyam certificate exactly.
+    business: z
+      .object({
+        name: z.string(),
+        type: z.string().default(""),
+        proprietor: z.string().default(""),
+        udyam: z.string().default(""),
+        address: z.string().default(""),
+        phone: z.string().default(""),
+        email: z.string().default(""),
+        metaVerification: z.string().default(""),
+      })
+      .optional(),
   }),
 });
 

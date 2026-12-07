@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import { getProfile, withBase } from "../lib";
+
+const profile = await getProfile();
+const biz = profile.business;
+const name = biz?.name ?? profile.name;
+const email = biz?.email || profile.email;
+const updated = "7 December 2026";
+---
+
+<Base title={`Privacy Policy — ${name}`} description={`How ${name} handles personal data.`}>
+  <article class="container case">
+    <a class="back" href={withBase("/")}>← Home</a>
+    <header class="case-head">
+      <p class="eyebrow mono">Last updated {updated}</p>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        This policy explains what personal data {name} ("we", "us") collects, why, and how it is handled. It covers
+        this website and the software we build and operate for our clients, including WhatsApp Business messaging
+        integrations.
+      </p>
+    </header>
+
+    <div class="prose">
+      <h2>Who we are</h2>
+      <p>
+        {name} is a software development business{biz?.proprietor && ` run by ${biz.proprietor}`}, based in India.
+        {biz?.address && ` Our address is ${biz.address}.`} You can reach us at <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+
+      <h2>Data we collect</h2>
+      <ul>
+        <li><strong>Website visitors:</strong> anonymous, cookie-free page-view counts (through GoatCounter). We do not collect names, emails or IP-based profiles from visitors.</li>
+        <li><strong>People who contact us:</strong> whatever you include in your email or message, such as your name, email address, phone number and the details of your request.</li>
+        <li><strong>Our clients' customers:</strong> when we run a messaging integration for a client (for example a store using WhatsApp Business), we process the data needed to deliver those messages: phone number, WhatsApp profile name, message content and related order details.</li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li>To reply to enquiries and provide the services you or our client asked for.</li>
+        <li>To send and receive WhatsApp messages on behalf of our clients, such as order updates and customer support replies.</li>
+        <li>To keep our systems secure and fix problems.</li>
+      </ul>
+      <p>We do not sell personal data and do not use it for advertising.</p>
+
+      <h2>Our role for client data</h2>
+      <p>
+        For messaging integrations, our client (the business you are messaging) decides what data is collected and
+        why. We process that data only on their instructions. Requests about that data are best sent to the business
+        first; we will help them respond.
+      </p>
+
+      <h2>Sharing</h2>
+      <p>We share data only with the service providers needed to run the service, such as:</p>
+      <ul>
+        <li>Meta Platforms (WhatsApp Business Platform), to deliver messages.</li>
+        <li>E-commerce platforms our clients use, such as Shopify, to look up order details.</li>
+        <li>Hosting and infrastructure providers that store and run our software.</li>
+      </ul>
+      <p>We may also disclose data when required by law.</p>
+
+      <h2>Retention</h2>
+      <p>
+        We keep personal data only as long as needed for the purpose it was collected for, or as our client instructs,
+        and then delete it. Enquiry emails are kept for up to two years.
+      </p>
+
+      <h2>Security</h2>
+      <p>We use access controls, encrypted connections (HTTPS) and limited staff access to protect personal data.</p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask us to access, correct or delete your personal data, or to stop processing it, by emailing
+        <a href={`mailto:${email}`}>{email}</a>. To stop receiving WhatsApp messages from a business, reply
+        <strong>STOP</strong> or block the number in WhatsApp. We respond to requests within 30 days, in line with
+        India's Digital Personal Data Protection Act, 2023.
+      </p>
+
+      <h2>Changes</h2>
+      <p>We will post any changes to this policy on this page and update the date at the top.</p>
+    </div>
+  </article>
+</Base>

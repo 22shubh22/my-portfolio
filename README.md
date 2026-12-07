@@ -58,8 +58,12 @@ npm run build     # outputs the static site to dist/
 **GitHub Pages** (workflow included in `.github/workflows/deploy.yml`):
 1. Push to a GitHub repo on the `main` branch.
 2. Go to Settings → Pages → Source and choose **GitHub Actions**.
-3. In `astro.config.mjs`, set `site` to `https://<username>.github.io`. If the repo isn't named `<username>.github.io`, also set `base: "/<repo-name>"`.
+3. The site is served from the custom domain **shubhamgoyal.in**: `site` in `astro.config.mjs` is set to it, there's no `base` path, and `public/CNAME` holds the domain. The DNS and GitHub Pages settings are listed in `docs/udyam-handoff.md`.
 
 Every push to `main` rebuilds the site.
+
+## Business details
+
+The `business:` block in `src/data/profile.yaml` drives the business contact block on the home page, the footer, the `/privacy/` and `/terms/` pages, and the Meta domain-verification tag. Copy the values from the Udyam certificate exactly; empty fields are hidden. See `docs/udyam-handoff.md`.
 
 **Netlify / Vercel:** import the repo. Both detect Astro automatically: the build command is `npm run build` and the output folder is `dist`.

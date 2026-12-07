@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import { getProfile, withBase } from "../lib";
+
+const profile = await getProfile();
+const biz = profile.business;
+const name = biz?.name ?? profile.name;
+const email = biz?.email || profile.email;
+const updated = "7 December 2026";
+---
+
+<Base title={`Terms of Service — ${name}`} description={`Terms for using the website and services of ${name}.`}>
+  <article class="container case">
+    <a class="back" href={withBase("/")}>← Home</a>
+    <header class="case-head">
+      <p class="eyebrow mono">Last updated {updated}</p>
+      <h1>Terms of Service</h1>
+      <p class="lead">
+        These terms apply to this website and to the software services provided by {name}
+        {biz?.proprietor && ` (proprietor: ${biz.proprietor})`}.
+      </p>
+    </header>
+
+    <div class="prose">
+      <h2>Services</h2>
+      <p>
+        {name} designs, builds and operates software for businesses, including web applications, backend systems and
+        messaging integrations such as WhatsApp Business for online stores. The scope, price and timeline of each
+        engagement are agreed in writing with the client before work starts.
+      </p>
+
+      <h2>Client responsibilities</h2>
+      <ul>
+        <li>Provide accurate information and the access needed to do the work.</li>
+        <li>Use the messaging services in line with the WhatsApp Business Policy and Meta's Commerce Policy, including getting customers' opt-in before messaging them.</li>
+        <li>Make sure they have the right to share any customer data they give us.</li>
+      </ul>
+
+      <h2>Payment</h2>
+      <p>Invoices are payable within the period stated on them. Ongoing services may be paused if invoices remain unpaid.</p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        Unless agreed otherwise in writing, the client owns the custom work delivered once it is paid for in full. We
+        keep ownership of our pre-existing tools and libraries and grant the client a licence to use them as part of the
+        delivered work.
+      </p>
+
+      <h2>Availability and liability</h2>
+      <p>
+        We work to keep hosted services available but cannot guarantee uninterrupted service, especially where it
+        depends on third parties such as Meta or Shopify. To the extent permitted by law, our total liability for any
+        claim is limited to the fees paid for the service in the three months before the claim.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>How we handle personal data is described in our <a href={withBase("/privacy/")}>Privacy Policy</a>.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of India.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+  </article>
+</Base>

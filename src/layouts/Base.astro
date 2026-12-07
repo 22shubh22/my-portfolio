@@ -10,6 +10,7 @@ interface Props {
 const profile = await getProfile();
 const { title = `${profile.name} — ${profile.role}`, description = profile.tagline } = Astro.props;
 const home = withBase("/");
+const biz = profile.business;
 ---
 
 <!doctype html>
@@ -21,6 +22,7 @@ const home = withBase("/");
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {biz?.metaVerification && <meta name="facebook-domain-verification" content={biz.metaVerification} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -59,11 +61,13 @@ const home = withBase("/");
     </main>
 
     <footer class="container footer">
-      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span>© {new Date().getFullYear()} {biz ? `${biz.name} · ${profile.name}` : profile.name}</span>
       <span>
         {profile.links.map((l) => (
           <a href={l.url} {...(isExternal(l.url) && { target: "_blank", rel: "noopener" })}>{l.label}</a>
         ))}
+        {biz && <a href={withBase("/privacy/")}>Privacy</a>}
+        {biz && <a href={withBase("/terms/")}>Terms</a>}
       </span>
     </footer>
 
