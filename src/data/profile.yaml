@@ -24,9 +24,9 @@ me:
     name: Shri Shyam Software Solutions
     type: Sole proprietorship
     proprietor: Shubham Goyal
-    udyam: "" # e.g. UDYAM-XX-00-0000000, from the certificate
-    address: "" # full address exactly as on the certificate, including PIN code
-    phone: "" # e.g. +91 98xxxxxxxx
+    udyam: UDYAM-CG-14-0136068
+    address: "138, Capital Homes Phase 1, Sector 8, Mowa, Saddu, Raipur, Chhattisgarh 492014" # must match the Udyam certificate
+    phone: "+91 77809 84023"
     email: 22shubh22@gmail.com
     metaVerification: "" # code from Meta → Brand Safety → Domains → "Meta-tag verification"
   skills: [Python, TypeScript, JavaScript, SQL, FastAPI, Django, Node.js, Express, React, Flutter, PostgreSQL, MongoDB, Redis, Meilisearch, Drizzle, AWS, AWS Lambda, Docker, Celery, RabbitMQ, GraphQL, WebSockets, Playwright, OpenAI API, Claude API, Slack API]
